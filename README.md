@@ -1,7 +1,6 @@
 # Robot Soccer Perception: Classification and Bounding-Box Regression on HSLVision
 
 Homework 1 of **Machine Learning 2026/27** (Sapienza University of Rome).
-Author: **Hairam Naseem Rana**, matricola **2308199**.
 
 Two problems are solved on the objects of the [HSLVision](https://huggingface.co/datasets/whirlwind-ams/hslvision) RoboCup humanoid-soccer dataset by fine-tuning ImageNet-pretrained CNNs. The models are then reused to pre-annotate new images of the T2 robots through LabelStudio.
 
