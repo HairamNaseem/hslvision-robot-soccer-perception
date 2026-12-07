@@ -37,8 +37,6 @@ MSE and MAE are in normalised patch coordinates. Per class, the ball (0.875), pe
 * **Classification (8 runs):** all fine-tuned backbones reach validation macro-F1 between 0.988 and 0.993. A frozen backbone drops to 0.886. Class weights and larger architectures give no gain. ResNet-50 takes 2.6x longer than ResNet-18.
 * **Regression (9 runs):** the L1+IoU loss beats L1 and MSE on IoU (0.721 vs 0.698 vs 0.666 for ResNet-18). Learning rate 5e-4 is best. A frozen backbone fails (0.295 mean IoU). ResNet-50 is the most accurate (0.732 on validation), while ResNet-18 reaches about 98.5 % of its IoU in 40 % of the time.
 
-The full tables, plots, discussion and conclusions are in the report: [`report/Hairam_Naseem_Rana_2308199_ML_Homework_1_report.pdf`](report/Hairam_Naseem_Rana_2308199_ML_Homework_1_report.pdf).
-
 ---
 
 ## Method in short
@@ -64,52 +62,6 @@ The Part 1 models are not detectors, so they are combined:
 4. Keep boxes with score >= 0.5 and enough support from overlapping windows, then apply non-maximum suppression.
 
 Batch **300** (2308199 mod 300 + 1), tasks 14951 to 15000, produced 645 boxes (12.9 per image). Results are qualitative, because the T2 images have no ground truth yet. The pipeline produces false positives on the background (boards, crowd) and misses goalposts and X-intersections. The predictions need manual review.
-
----
-
-## Repository structure
-
-```
-.
-├── README.md
-├── ML_Homework_1.ipynb            # Part 1 + Part 2 (data, training, evaluation, auto-labelling, upload)
-├── report/
-│   └── Hairam_Naseem_Rana_2308199_ML_Homework_1_report.pdf
-├── part2_annotations/
-│   ├── <task_id>_pred.json        # one LabelStudio-format file per task (14951 to 15000)
-│   └── predictions_hslvision_format.json
-└── results/                       # tables and plots exported by the notebook
-    ├── classification_hparam_results.csv
-    ├── regression_hparam_results.csv
-    ├── regression_test_per_class.csv
-    ├── part1_summary.json
-    └── *.png
-```
-
-> Adjust this tree to match the files you actually upload.
-> Trained weights (`classifier_best.pt` about 43 MB, `regressor_best.pt` about 92 MB) are best attached to a GitHub Release, or tracked with Git LFS, rather than committed normally.
-
----
-
-## How to run
-
-The notebook is written for **Google Colab with a GPU** (a Tesla T4 was used).
-
-1. Open `ML_Homework_1.ipynb` in Colab and set *Runtime -> Change runtime type -> GPU*.
-2. Run the cells from the top. Part 1 downloads the dataset from the Hugging Face Hub (about 6,000 images):
-   ```python
-   !pip install -U datasets
-   from datasets import load_dataset
-   dataset = load_dataset("whirlwind-ams/hslvision")   # splits: train / valid / test
-   ```
-3. Results and per-experiment checkpoints are saved to Google Drive (`MyDrive/hw1_outputs`). After a disconnect, rerun the notebook and finished experiments are loaded instead of retrained.
-4. **Part 2** needs a LabelStudio personal access token. The notebook reads the token from a variable. **Do not commit your token**: use Colab Secrets (`userdata.get(...)`) or an environment variable.
-
-Main dependencies: `torch`, `torchvision`, `datasets`, `numpy`, `pandas`, `matplotlib`, `scikit-learn`, `Pillow`, `label-studio-sdk`.
-
-Timings from the experiments (T4): pre-processing 264 s, classification search 748 s, regression search 1,955 s, Part 2 inference on 50 images 306 s.
-
----
 
 ## Datasets and links
 
@@ -145,7 +97,6 @@ Timings from the experiments (T4): pre-processing 264 s, classification search 7
 
 * HSLVision dataset by the University of Amsterdam / whIRLwind Amsterdam team (CC BY 4.0).
 * Course: Machine Learning 2026/27, Sapienza University of Rome.
-* **Use of generative AI:** Anthropic's Claude was used as an assistant to draft the notebook code and to prepare the structure and text of the report and this README. The experiments were run by the author, and all reported numbers come from the executed notebook.
 
 ## License
 
